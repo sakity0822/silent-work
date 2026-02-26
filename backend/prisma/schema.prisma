@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  WORKER
+  CLIENT
+  ADMIN
+}
+
+enum TaskStatus {
+  OPEN        // 受注待ち
+  IN_PROGRESS // 作業中
+  SUBMITTED   // 納品済み（確認待ち）
+  COMPLETED   // 完了
+  CANCELLED   // キャンセル
+}
+
+enum EarningStatus {
+  PENDING   // 支払い待ち
+  AVAILABLE // 出金可能
+  PAID_OUT  // 出金済み
+}
+
+model User {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  passwordHash    String
+  name            String
+  role            Role     @default(WORKER)
+  stripeAccountId String?  // Stripe Connect ワーカー用口座ID
+  stripeCustomerId String? // Stripe 顧客ID（クライアント用）
+  ndaAccepted     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relations
+  clientTasks   Task[]       @relation("ClientTasks")
+  workerTasks   Task[]       @relation("WorkerTasks")
+  submissions   Submission[]
+  sentMessages  Message[]    @relation("SentMessages")
+  earnings      Earning[]
+
+  @@map("users")
+}
+
+model Task {
+  id          String     @id @default(cuid())
+  title       String
+  description String
+  reward      Int        // 報酬（円）
+  deadline    DateTime
+  status      TaskStatus @default(OPEN)
+  clientId    String
+  workerId    String?
+  // Stripe エスクロー用 PaymentIntent ID
+  stripePaymentIntentId String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  // Relations
+  client      User         @relation("ClientTasks", fields: [clientId], references: [id])
+  worker      User?        @relation("WorkerTasks", fields: [workerId], references: [id])
+  submissions Submission[]
+  messages    Message[]
+  earning     Earning?
+
+  @@map("tasks")
+}
+
+model Submission {
+  id        String   @id @default(cuid())
+  taskId    String
+  workerId  String
+  fileUrl   String   // S3 URL
+  fileName  String
+  comment   String?
+  status    String   @default("pending") // pending / approved / rejected
+  createdAt DateTime @default(now())
+
+  // Relations
+  task   Task @relation(fields: [taskId], references: [id])
+  worker User @relation(fields: [workerId], references: [id])
+
+  @@map("submissions")
+}
+
+model Message {
+  id          String   @id @default(cuid())
+  taskId      String
+  senderId    String
+  senderRole  Role
+  content     String
+  isAiMessage Boolean  @default(false)
+  // AI がクライアントに転送した場合の元メッセージID
+  forwardedFromId String?
+  createdAt   DateTime @default(now())
+
+  // Relations
+  task   Task @relation(fields: [taskId], references: [id])
+  sender User @relation("SentMessages", fields: [senderId], references: [id])
+
+  @@map("messages")
+}
+
+model Earning {
+  id               String        @id @default(cuid())
+  workerId         String
+  taskId           String        @unique
+  amount           Int           // 報酬額（円）
+  platformFee      Int           // プラットフォーム手数料
+  status           EarningStatus @default(PENDING)
+  payoutRequestedAt DateTime?
+  paidOutAt        DateTime?
+  stripeTransferId String?
+  createdAt        DateTime      @default(now())
+
+  // Relations
+  worker User @relation(fields: [workerId], references: [id])
+  task   Task @relation(fields: [taskId], references: [id])
+
+  @@map("earnings")
+}
