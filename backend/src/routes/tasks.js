@@ -146,7 +146,7 @@ router.post('/:id/accept', authenticate, requireRole('WORKER'), requireNda, asyn
     });
 
     // AI による開始メッセージを自動送信
-    const aiService = require('../services/openai');
+    const aiService = require('../services/claude');
     await aiService.sendWelcomeMessage(updatedTask, req.user);
 
     res.json({ task: updatedTask });

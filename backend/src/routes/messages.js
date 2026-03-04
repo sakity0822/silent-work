@@ -2,7 +2,7 @@ const express = require('express');
 const { body, validationResult } = require('express-validator');
 const { PrismaClient } = require('@prisma/client');
 const { authenticate } = require('../middleware/auth');
-const aiService = require('../services/openai');
+const aiService = require('../services/claude');
 
 const router = express.Router();
 const prisma = new PrismaClient();
