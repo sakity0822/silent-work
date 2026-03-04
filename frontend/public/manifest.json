@@ -1,0 +1,23 @@
+{
+  "name": "AI論文リーダー",
+  "short_name": "AI論文",
+  "description": "arxivの最新AI論文を毎日チェック。要約・解説・関連論文をAIが自動生成。",
+  "start_url": "/papers",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["education", "news", "productivity"]
+}

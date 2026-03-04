@@ -46,7 +46,7 @@ router.post('/:taskId', authenticate, requireRole('WORKER'), upload.single('file
     ]);
 
     // AI で納品完了メッセージを自動送信
-    const aiService = require('../services/openai');
+    const aiService = require('../services/claude');
     await aiService.sendSubmissionMessage(task, req.user, req.file.originalname);
 
     res.status(201).json({ submission });
