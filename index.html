@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>やさしいAI相談室 | はじめてでも大丈夫</title>
+  <meta name="description" content="AIが苦手・初めての方向けに、専門用語なしでやさしく寄り添うAI顧問・研修サービス。渋谷近郊。現在モニター募集中。" />
+  <!-- Google Fonts: Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       リセット & ベーススタイル
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream:      #FFF8F0;
+      --peach:      #FFD9C4;
+      --peach-mid:  #FFBFA0;
+      --mint:       #D4EDE4;
+      --mint-mid:   #A8D8C4;
+      --coral:      #E8785A;
+      --terracotta: #C95E3E;
+      --text-dark:  #3A2E2A;
+      --text-mid:   #6B5B52;
+      --text-light: #9E8A83;
+      --white:      #FFFFFF;
+      --shadow-soft: 0 4px 24px rgba(200, 140, 100, 0.12);
+      --shadow-card: 0 6px 32px rgba(200, 140, 100, 0.15);
+      --radius-lg:  20px;
+      --radius-md:  14px;
+      --radius-sm:  8px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    img { max-width: 100%; }
+
+    a {
+      color: var(--coral);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    /* ============================================================
+       フェードインアニメーション（CSS only）
+    ============================================================ */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.05); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .fade-up.delay-1 { animation-delay: 0.15s; }
+    .fade-up.delay-2 { animation-delay: 0.30s; }
+    .fade-up.delay-3 { animation-delay: 0.45s; }
+    .fade-up.delay-4 { animation-delay: 0.60s; }
+
+    /* スクロール時フェードイン */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       ナビゲーション
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(255, 248, 240, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--peach);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--coral);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-cta {
+      background: var(--coral);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: background 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover {
+      background: var(--terracotta);
+      transform: translateY(-1px);
+      text-decoration: none !important;
+    }
+
+    /* ============================================================
+       セクション共通
+    ============================================================ */
+    section {
+      padding: 80px 24px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      background: var(--mint);
+      color: var(--text-mid);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      padding: 4px 14px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .section-lead {
+      font-size: 1rem;
+      color: var(--text-mid);
+      margin-bottom: 40px;
+      line-height: 1.9;
+    }
+
+    /* ============================================================
+       1. ヒーローセクション
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      padding-top: 100px;
+      background: linear-gradient(155deg, #FFF8F0 0%, #FFE8D8 50%, #D4EDE4 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 背景の装飾円 */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(255, 185, 155, 0.3) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(168, 216, 196, 0.35) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* モニター募集バッジ */
+    .monitor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      border: 2px solid var(--coral);
+      color: var(--coral);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(232, 120, 90, 0.2);
+      animation: fadeUp 0.6s ease forwards, pulse 3s ease-in-out 1s infinite;
+    }
+
+    .hero-kana {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 8px;
+      font-weight: 300;
+      animation: fadeUp 0.7s ease 0.1s forwards;
+      opacity: 0;
+    }
+
+    .hero-catch {
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .hero-catch em {
+      font-style: normal;
+      color: var(--coral);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      color: var(--text-mid);
+      margin-bottom: 40px;
+      line-height: 1.9;
+    }
+
+    /* CTAボタン */
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--coral), var(--terracotta));
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 16px 40px;
+      border-radius: 50px;
+      box-shadow: 0 6px 24px rgba(232, 120, 90, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(232, 120, 90, 0.5);
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 14px;
+    }
+
+    /* ヒーロー下部の波形 */
+    .wave-divider {
+      line-height: 0;
+      overflow: hidden;
+    }
+    .wave-divider svg {
+      display: block;
+      width: 100%;
+    }
+
+    /* ============================================================
+       2. こんな方におすすめセクション
+    ============================================================ */
+    #recommend {
+      background: var(--white);
+    }
+
+    .worry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    .worry-card {
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .worry-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .worry-icon {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .worry-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    .worry-desc {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+    }
+
+    /* ============================================================
+       3. サービス内容紹介セクション
+    ============================================================ */
+    #services {
+      background: linear-gradient(180deg, var(--cream) 0%, #FFF0E6 100%);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      margin-top: 36px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--peach-mid), var(--coral));
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .service-card.mint::before {
+      background: linear-gradient(90deg, var(--mint-mid), #6DCBA6);
+    }
+
+    .service-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 12px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+      background: var(--peach);
+      color: var(--terracotta);
+    }
+    .service-card.mint .service-tag {
+      background: var(--mint);
+      color: #3A7A60;
+    }
+
+    .service-icon {
+      font-size: 2.6rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .service-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .service-desc {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+    }
+
+    .service-detail {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--peach);
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+    .service-card.mint .service-detail {
+      border-top-color: var(--mint);
+    }
+
+    .service-note {
+      margin-top: 32px;
+      background: var(--mint);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      font-size: 0.9rem;
+      color: #3A7A60;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* ============================================================
+       4. やさしさの理由セクション
+    ============================================================ */
+    #reasons {
+      background: var(--white);
+    }
+
+    .reasons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .reason-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .reason-num {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--peach-mid), var(--coral));
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 12px rgba(232, 120, 90, 0.3);
+    }
+
+    .reason-body {}
+
+    .reason-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .reason-desc {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+
+    /* ============================================================
+       5. モニター募集フォームセクション
+    ============================================================ */
+    #form {
+      background: linear-gradient(155deg, #FFE8D8 0%, #D4EDE4 100%);
+    }
+
+    .form-wrapper {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      box-shadow: var(--shadow-card);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .form-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .form-sub {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      margin-bottom: 32px;
+      line-height: 1.75;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-mid);
+      margin-bottom: 7px;
+    }
+
+    label .required {
+      background: var(--coral);
+      color: var(--white);
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    label .optional {
+      background: var(--mint-mid);
+      color: #3A7A60;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--peach);
+      border-radius: var(--radius-md);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3px rgba(232, 120, 90, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* ラジオボタングループ */
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--text-dark);
+      background: var(--cream);
+      border: 2px solid var(--peach);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .radio-label:has(input:checked) {
+      border-color: var(--coral);
+      background: #FFF0E8;
+    }
+    .radio-label input[type="radio"] {
+      width: auto;
+      accent-color: var(--coral);
+      flex-shrink: 0;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--coral), var(--terracotta));
+      color: var(--white);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(232, 120, 90, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.05em;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(232, 120, 90, 0.5);
+    }
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    /* 送信完了メッセージ */
+    .thanks-msg {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .thanks-msg .thanks-icon {
+      font-size: 3.5rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .thanks-msg h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+    .thanks-msg p {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+
+    .form-note {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: var(--text-light);
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       6. お問い合わせセクション
+    ============================================================ */
+    #contact {
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .contact-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 48px 36px;
+      box-shadow: var(--shadow-card);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .contact-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .contact-copy {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .contact-sub {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .contact-btn-email {
+      background: var(--peach);
+      color: var(--terracotta);
+    }
+    .contact-btn-email:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(232, 120, 90, 0.25);
+      text-decoration: none;
+      color: var(--terracotta);
+    }
+
+    .contact-btn-line {
+      background: var(--mint);
+      color: #2E7A56;
+    }
+    .contact-btn-line:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(100, 200, 150, 0.3);
+      text-decoration: none;
+      color: #2E7A56;
+    }
+
+    /* ============================================================
+       7. フッター
+    ============================================================ */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 36px 24px;
+    }
+
+    .footer-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--peach);
+      margin-bottom: 8px;
+    }
+
+    .footer-catch {
+      font-size: 0.82rem;
+      margin-bottom: 20px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ============================================================
+       レスポンシブ対応
+    ============================================================ */
+    @media (max-width: 600px) {
+      section {
+        padding: 60px 20px;
+      }
+
+      .form-wrapper {
+        padding: 36px 24px;
+      }
+
+      .contact-card {
+        padding: 36px 24px;
+      }
+
+      .reason-item {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .service-card {
+        padding: 28px 22px;
+      }
+
+      .hero-catch {
+        font-size: 1.9rem;
+      }
+    }
+
+    @media (min-width: 601px) {
+      .contact-methods {
+        flex-direction: row;
+      }
+      .contact-btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       ナビゲーション
+  ============================================================ -->
+  <nav>
+    <div class="nav-logo">🌿 やさしいAI相談室</div>
+    <a href="#form" class="nav-cta">無料モニターに申し込む</a>
+  </nav>
+
+
+  <!-- ============================================================
+       1. ヒーローセクション
+  ============================================================ -->
+  <section id="hero">
+    <div class="container hero-inner">
+
+      <!-- モニター募集バッジ -->
+      <div class="monitor-badge">
+        🎉 ただいまモニター募集中！
+      </div>
+
+      <p class="hero-kana fade-up delay-1">やさしいAI相談室</p>
+
+      <h1 class="hero-catch fade-up delay-2">
+        むずかしくない。<br />
+        <em>はじめてでも</em>大丈夫。
+      </h1>
+
+      <p class="hero-sub fade-up delay-3">
+        「AIってよくわからない…」そんな方のための、<br />
+        やさしく寄り添うAI顧問・研修サービスです。<br />
+        専門用語なし。焦らせない。あなたのペースで、一緒に歩みます。
+      </p>
+
+      <div class="fade-up delay-4">
+        <a href="#form" class="btn-primary">無料モニターに申し込む ✉️</a>
+        <p class="hero-note">📍 渋谷近郊・オンライン対応 ／ 完全無料・プレッシャーなし</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 波形区切り -->
+  <div class="wave-divider" style="background: linear-gradient(155deg, #FFF8F0 0%, #FFE8D8 50%, #D4EDE4 100%);">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="#ffffff" />
+    </svg>
+  </div>
+
+
+  <!-- ============================================================
+       2. こんな方におすすめセクション
+  ============================================================ -->
+  <section id="recommend">
+    <div class="container">
+
+      <span class="section-label reveal">こんな方へ</span>
+      <h2 class="section-title reveal">もしかして、こんなこと<br />思っていませんか？</h2>
+      <p class="section-lead reveal">大丈夫。その気持ち、とてもよくわかります。<br />ここはそんな方のために作ったサービスです。</p>
+
+      <div class="worry-grid">
+
+        <div class="worry-card reveal">
+          <div class="worry-icon">😟</div>
+          <div class="worry-text">「AIって難しそう…<br />自分には無理かも」</div>
+          <div class="worry-desc">難しい言葉は一切使いません。「そうか、そういうことか」と感じてもらえるよう、わかりやすくご説明します。</div>
+        </div>
+
+        <div class="worry-card reveal">
+          <div class="worry-icon">🤷</div>
+          <div class="worry-text">「何から始めれば<br />いいのかわからない」</div>
+          <div class="worry-desc">「まず何をすべきか」から一緒に考えます。いきなり全部やろうとしなくて大丈夫。小さな一歩から始めましょう。</div>
+        </div>
+
+        <div class="worry-card reveal">
+          <div class="worry-icon">😰</div>
+          <div class="worry-text">「変な質問したら<br />恥ずかしいかも…」</div>
+          <div class="worry-desc">どんな質問も歓迎です。「そんなこともわからないの？」なんて絶対に言いません。安心してどうぞ。</div>
+        </div>
+
+        <div class="worry-card reveal">
+          <div class="worry-icon">📱</div>
+          <div class="worry-text">「スマホは使えるけど<br />PCが苦手で…」</div>
+          <div class="worry-desc">機器の得意・不得意も気にしないでください。スマホだけで使えるAIツールもたくさんあります。</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       3. サービス内容紹介セクション
+  ============================================================ -->
+  <section id="services">
+    <div class="container">
+
+      <span class="section-label reveal">サービス内容</span>
+      <h2 class="section-title reveal">あなたに合ったかたちで<br />お手伝いします</h2>
+      <p class="section-lead reveal">押し売りはしません。まずは話を聞かせてください。<br />どんなお手伝いができるか、一緒に考えましょう。</p>
+
+      <div class="services-grid">
+
+        <!-- AI顧問 -->
+        <div class="service-card reveal">
+          <span class="service-tag">AI顧問</span>
+          <span class="service-icon">💬</span>
+          <h3 class="service-name">月1〜2回のAI相談室</h3>
+          <p class="service-desc">
+            オンラインで月1〜2回、AIについてなんでも相談できる時間を設けます。「これってどうやるの？」「こんなことできる？」どんな話題でもOKです。
+          </p>
+          <div class="service-detail">
+            ✅ 毎回50分程度のオンライン面談<br />
+            ✅ 個人事業主・小規模事業者向け<br />
+            ✅ Zoom / Google Meet 対応
+          </div>
+        </div>
+
+        <!-- AI研修 -->
+        <div class="service-card mint reveal">
+          <span class="service-tag">AI研修</span>
+          <span class="service-icon">📖</span>
+          <h3 class="service-name">少人数・個別対応の研修</h3>
+          <p class="service-desc">
+            2〜6名程度の少人数グループ、または1対1での研修です。テキストは使わず、実際に画面を見ながら一緒に操作します。
+          </p>
+          <div class="service-detail">
+            ✅ 少人数でわからないことを即確認<br />
+            ✅ 録画・資料のフォローアップあり<br />
+            ✅ 渋谷近郊での対面対応も可能です
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 渋谷近郊メモ -->
+      <div class="service-note reveal">
+        <span>📍</span>
+        <span>渋谷近郊（渋谷・恵比寿・代官山・中目黒など）では、カフェや会議室での対面相談も承ります。「直接会って話したい」という方もお気軽にどうぞ。</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       4. やさしさの理由セクション（差別化ポイント）
+  ============================================================ -->
+  <section id="reasons">
+    <div class="container">
+
+      <span class="section-label reveal">やさしさの理由</span>
+      <h2 class="section-title reveal">なぜ「やさしい」と<br />言い切れるのか</h2>
+      <p class="section-lead reveal">ただの宣伝文句ではありません。<br />3つの約束をお伝えします。</p>
+
+      <div class="reasons-list">
+
+        <div class="reason-item reveal">
+          <div class="reason-num">01</div>
+          <div class="reason-body">
+            <h3 class="reason-title">専門用語は使いません</h3>
+            <p class="reason-desc">
+              「プロンプト」「LLM」「ファインチューニング」…AIの世界には難しい言葉が溢れていますが、ここではそういった言葉は使いません。日常の言葉だけで、すっきりわかるようにお話しします。
+            </p>
+          </div>
+        </div>
+
+        <div class="reason-item reveal">
+          <div class="reason-num">02</div>
+          <div class="reason-body">
+            <h3 class="reason-title">「わからなくて当然」が前提です</h3>
+            <p class="reason-desc">
+              AIはまだ新しい技術です。知らなくて当たり前、わからなくて普通です。どんな質問でも「そうですね、ではこういうことですよ」と丁寧にお答えします。急かしたり、呆れたりしません。
+            </p>
+          </div>
+        </div>
+
+        <div class="reason-item reveal">
+          <div class="reason-num">03</div>
+          <div class="reason-body">
+            <h3 class="reason-title">あなたのペースに合わせます</h3>
+            <p class="reason-desc">
+              習得の速さは人それぞれです。「もう一度教えてほしい」「やっぱりよくわからない」、何度でも言ってください。あなたが「なるほど！」と思えるまで、ていねいにお付き合いします。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       5. モニター募集フォームセクション
+  ============================================================ -->
+  <section id="form">
+    <div class="container">
+
+      <div style="text-align:center; margin-bottom: 40px;">
+        <span class="section-label reveal">モニター募集</span>
+        <h2 class="section-title reveal">【無料モニター募集】<br />まずは気軽にご相談ください</h2>
+        <p class="section-lead reveal">
+          現在、正式ローンチに向けて無料モニターを募集しています。<br />
+          費用は一切かかりません。「興味があるかも」くらいの気持ちで大丈夫です。
+        </p>
+      </div>
+
+      <div class="form-wrapper reveal">
+
+        <!-- 通常フォーム -->
+        <div id="contact-form">
+          <h3 class="form-heading">お申し込みフォーム</h3>
+          <p class="form-sub">送信後、2〜3営業日以内にご連絡いたします。</p>
+
+          <form id="monitorForm" onsubmit="handleSubmit(event)">
+
+            <!-- お名前 -->
+            <div class="form-group">
+              <label for="name">お名前 <span class="required">必須</span></label>
+              <input type="text" id="name" name="name" placeholder="例）山田 花子" required />
+            </div>
+
+            <!-- メールアドレス -->
+            <div class="form-group">
+              <label for="email">メールアドレス <span class="required">必須</span></label>
+              <input type="email" id="email" name="email" placeholder="例）hanako@example.com" required />
+            </div>
+
+            <!-- 興味のあるサービス -->
+            <div class="form-group">
+              <label>興味のあるサービス <span class="required">必須</span></label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="service" value="advisor" required />
+                  💬 AI顧問（月1〜2回の相談）
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="service" value="training" />
+                  📖 AI研修（少人数・個別対応）
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="service" value="both" />
+                  🌿 どちらも気になる
+                </label>
+              </div>
+            </div>
+
+            <!-- 一言メッセージ -->
+            <div class="form-group">
+              <label for="message">一言メッセージ <span class="optional">任意</span></label>
+              <textarea id="message" name="message" placeholder="「こんなことを知りたい」「こんな悩みがある」など、なんでもお気軽に。"></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">送信する 🌿</button>
+
+          </form>
+
+          <p class="form-note">
+            ✉️ いただいた情報はモニター案内のためのみ使用します。<br />第三者への提供・迷惑メールは一切行いません。
+          </p>
+        </div>
+
+        <!-- 送信完了メッセージ -->
+        <div class="thanks-msg" id="thanksMsg">
+          <span class="thanks-icon">🎉</span>
+          <h3>ありがとうございます！</h3>
+          <p>
+            お申し込みを受け付けました。<br />
+            2〜3営業日以内にメールにてご連絡いたします。<br />
+            <br />
+            「AIって難しそう」という気持ちを持ちながら<br />
+            それでも一歩踏み出してくださり、とても嬉しいです。<br />
+            一緒に、楽しく歩んでいきましょう 🌿
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       6. お問い合わせセクション
+  ============================================================ -->
+  <section id="contact">
+    <div class="container">
+
+      <div class="contact-card reveal">
+        <span class="contact-icon">☕</span>
+        <p class="contact-copy">まずは気軽に話しかけてください</p>
+        <p class="contact-sub">
+          「申し込みはまだ早いかな…」そんな方も大歓迎。<br />
+          気になること、ちょっとした疑問、なんでもどうぞ。<br />
+          返信はできるだけ早く、わかりやすくお届けします。
+        </p>
+
+        <div class="contact-methods">
+          <a href="mailto:hello@yasashii-ai.example.com" class="contact-btn contact-btn-email">
+            ✉️ メールで問い合わせ
+          </a>
+          <a href="#" class="contact-btn contact-btn-line">
+            💬 LINEで問い合わせ
+          </a>
+        </div>
+
+        <p style="font-size:0.78rem; color:var(--text-light); margin-top:20px;">
+          ※ メール・LINEともに仮のリンクです。正式ローンチ時に更新されます。
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       7. フッター
+  ============================================================ -->
+  <footer>
+    <p class="footer-logo">🌿 やさしいAI相談室</p>
+    <p class="footer-catch">むずかしくない。はじめてでも大丈夫。</p>
+    <p class="footer-copy">&copy; 2025 やさしいAI相談室. All rights reserved.</p>
+  </footer>
+
+
+  <!-- ============================================================
+       JavaScript: フォーム送信・スクロールアニメーション
+  ============================================================ -->
+  <script>
+    // ----------------------------------------
+    // フォーム送信ハンドラ
+    // ----------------------------------------
+    function handleSubmit(e) {
+      e.preventDefault();
+
+      // フォームを非表示にして完了メッセージを表示
+      document.getElementById('contact-form').style.display = 'none';
+      const thanks = document.getElementById('thanksMsg');
+      thanks.style.display = 'block';
+      thanks.style.animation = 'fadeIn 0.6s ease forwards';
+
+      // フォームセクションまでスクロール
+      document.getElementById('form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ----------------------------------------
+    // スクロール時フェードインアニメーション
+    // IntersectionObserver で .reveal クラスに visible を付与
+    // ----------------------------------------
+    (function () {
+      const reveals = document.querySelectorAll('.reveal');
+
+      if (!('IntersectionObserver' in window)) {
+        // 非対応ブラウザはすべて表示
+        reveals.forEach(el => el.classList.add('visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -40px 0px'
+        }
+      );
+
+      reveals.forEach(el => observer.observe(el));
+    })();
+
+    // ----------------------------------------
+    // ナビゲーション: スクロール時に影を付与
+    // ----------------------------------------
+    (function () {
+      var nav = document.querySelector('nav');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 20) {
+          nav.style.boxShadow = '0 2px 16px rgba(200, 140, 100, 0.18)';
+        } else {
+          nav.style.boxShadow = 'none';
+        }
+      }, { passive: true });
+    })();
+  </script>
+
+</body>
+</html>
